@@ -1,0 +1,26 @@
+<% 4.times do |i| %>
+steady_<%= i %>:
+  company: steady
+  cfpb_id: <%= 100 + i %>
+  received_on: 2026-0<%= i + 1 %>-10
+  state: WI
+  issue: Getting the loan
+  response: Closed with explanation
+  answered_on_time: true
+<% end %>
+slow_late:
+  company: slow
+  cfpb_id: 200
+  received_on: 2026-01-05
+  state: IL
+  issue: Problem when making payments
+  response: Untimely response
+  answered_on_time: false
+slow_open:
+  company: slow
+  cfpb_id: 201
+  received_on: 2026-04-05
+  state: IL
+  issue: Getting the loan
+  response: In progress
+  answered_on_time: true

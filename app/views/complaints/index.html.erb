@@ -1,0 +1,26 @@
+<h1>Search complaints</h1>
+<%= form_with url: complaints_path, method: :get, class: "filters" do |f| %>
+  <label>State <%= f.text_field :state, value: params[:state], maxlength: 2, size: 3 %></label>
+  <label>Issue <%= f.select :issue, options_for_select(@issues || [], params[:issue]), include_blank: "Any" %></label>
+  <label>From <%= f.date_field :from, value: params[:from] %></label>
+  <label>To <%= f.date_field :to, value: params[:to] %></label>
+  <label><%= f.check_box :late, { checked: params[:late].present?, include_hidden: false } %> Answered late</label>
+  <%= f.hidden_field :company_id, value: params[:company_id] if params[:company_id].present? %>
+  <%= f.submit "Search", name: nil %>
+<% end %>
+<% if @error %><p role="alert"><%= @error %></p><% end %>
+<p role="status"><%= pluralize number_with_delimiter(@total), "complaint" %></p>
+<table>
+  <thead><tr><th>Received</th><th>Company</th><th>State</th><th>Loan</th><th>Issue</th><th>Response</th></tr></thead>
+  <tbody>
+    <% @complaints.each do |c| %>
+      <tr><td><%= c.received_on %></td><td><%= link_to c.company.name, c.company %></td><td><%= c.state %></td>
+        <td><%= c.loan_type %></td><td><%= c.issue %></td><td><%= c.response %></td></tr>
+    <% end %>
+  </tbody>
+</table>
+<% filters = request.query_parameters.except("page") %>
+<nav class="pages">
+  <%= link_to "Newer", complaints_path(filters.merge(page: @page - 1)) if @page > 1 %>
+  <%= link_to "Older", complaints_path(filters.merge(page: @page + 1)) if @page * ComplaintFilters::PER_PAGE < @total %>
+</nav>

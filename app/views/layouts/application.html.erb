@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= content_for(:title) || "Loan Complaint Explorer" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= stylesheet_link_tag :app %>
+  </head>
+  <body>
+    <header>
+      <strong>Loan Complaint Explorer</strong>
+      <nav><%= link_to "Companies", companies_path %> <%= link_to "Search complaints", complaints_path %></nav>
+    </header>
+    <main><%= yield %></main>
+    <footer>Data: Consumer Financial Protection Bureau complaint database. A complaint is one customer's account and has not been verified.</footer>
+  </body>
+</html>

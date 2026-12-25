@@ -1,0 +1,14 @@
+body { font: 16px/1.5 system-ui, sans-serif; margin: 0; color: #1c2733; }
+header, main, footer { max-width: 70rem; margin: 0 auto; padding: 1rem; }
+header { display: flex; gap: 2rem; border-bottom: 1px solid #cfd8e0; }
+nav a { margin-right: 1rem; }
+a { color: #0b5394; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #e3e8ed; vertical-align: top; }
+.filters { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+.filters select { max-width: 18rem; }
+.bars { list-style: none; padding: 0; }
+.bars span { display: inline-block; width: 6rem; }
+.bars meter { width: min(60%, 30rem); }
+[role=alert] { color: #a11212; }
+footer { color: #55636f; font-size: .85rem; }

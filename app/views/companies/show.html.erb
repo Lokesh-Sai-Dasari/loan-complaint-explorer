@@ -1,0 +1,16 @@
+<% content_for :title, @company.name %>
+<h1><%= @company.name %></h1>
+<% rate = @company.late_rate %>
+<p><%= pluralize number_with_delimiter(@company.complaints.count), "complaint" %>.
+  <%= rate.late %> of <%= rate.settled %> settled complaints were answered late
+  (<%= number_to_percentage rate.share * 100, precision: 1 %>).
+  <%= link_to "See the complaints", complaints_path(company_id: @company.id) %></p>
+<h2>Complaints per month</h2>
+<% most = @months.values.max || 1 %>
+<ol class="bars">
+  <% @months.each do |month, count| %>
+    <li><span><%= month.strftime("%b %Y") %></span><meter min="0" max="<%= most %>" value="<%= count %>"><%= count %></meter><b><%= count %></b></li>
+  <% end %>
+</ol>
+<h2>Most common issues</h2>
+<ul><% @issues.each do |issue, count| %><li><%= issue %>: <%= number_with_delimiter count %></li><% end %></ul>
